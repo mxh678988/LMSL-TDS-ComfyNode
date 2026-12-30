@@ -44,7 +44,15 @@
 
 ## 安装
 
-**方式一（当前可用，推荐）**：
+**方式一（推荐：ComfyUI-Manager 一键安装，2026-12-30 实机验证通过）**
+
+1. 打开 ComfyUI → `Manager` → `Custom Nodes Manager`（安装自定义节点）
+2. 搜索框输入 **`TDS`**。注意：按包名 `lmsl-tds-nodes` 搜索会返回 0 条，这是 Manager 的索引口径，不是没收录
+3. 找到 **`TDS 太极调度层节点`**（作者 `LMSL-TDS`，来源 `https://registry.comfy.org/nodes/lmsl-tds-nodes`，`install_type=cnr`），点「安装」
+4. 弹出「选择版本」时选 **`0.1.0`**（`nightly` 是滚动版，不稳定，不建议日常用）
+5. 安装完成后**必须重启 ComfyUI 并刷新浏览器**，否则新目录不会被加载；重启后节点出现在 `TDS/状态` 分类下
+
+**方式二（git clone，适合离线环境或需要改代码）**
 
 ```bash
 cd ComfyUI/custom_nodes
@@ -52,17 +60,25 @@ git clone https://github.com/mxh678988/LMSL-TDS-ComfyNode.git
 pip install -r requirements.txt
 ```
 
-**方式二（已在 Comfy Registry 收录）**：版本 `0.1.0` 已转为 `NodeVersionStatusActive`，可在 ComfyUI-Manager 的 `Custom Nodes Manager` 里搜 `lmsl-tds-nodes` 安装，或用 comfy-cli：
+**关于 `comfy node install`（CLI 路径，结构性不可用）**
 
 ```bash
 comfy node install lmsl-tds-nodes
 ```
 
-> `comfy node install` 依赖 ComfyUI-Manager 的 `cm-cli`，而 comfy-cli 只在 Manager 以 **pip 包形态**（`comfyui_manager`）安装时才启用该集成。Manager 若是以 git clone 方式放在 `custom_nodes/` 下（legacy clone），这条命令会报 `ComfyUI-Manager not found`——那是 comfy-cli 的既定限制，不是本包的问题，改用 Manager GUI 安装即可。
+> `comfy node install` 依赖 ComfyUI-Manager 的 `cm-cli`，而 comfy-cli 只在 Manager 以 **pip 包形态**（`comfyui_manager`）安装时才启用该集成。Manager 若是以 git clone 方式放在 `custom_nodes/` 下（legacy clone），这条命令会报 `ComfyUI-Manager not found`——那是 comfy-cli 的既定限制，不是本包的问题，**改用上面的 Manager GUI 安装即可，功能等价**。
 >
 > Windows 上使用 `comfy node install` / `comfy node publish` 前，请确认 `git` 在 PATH 中，否则 comfy-cli 会报 `Bad git executable`，或静默退化为全量打包。
 
-`tds-core` 未安装时节点仍能加载，只是 `tds` 字段降级为 `available: false`，显存部分照常工作。
+**依赖 `tds-core`**
+
+本包依赖 `tds-core>=0.4.1`。Manager 安装过程会执行一次 pip，但**如果环境里已经装了更低版本，pip 可能不升级**（本机实测：已有 `0.4.0`，Manager 的 pip 阶段未升级到 `0.4.1`）。此时节点仍能加载，但跑在依赖版本不满足的状态下。请手动补一次：
+
+```bash
+pip install --upgrade "tds-core>=0.4.1"
+```
+
+`tds-core` 完全未安装时节点仍能加载，只是 `tds` 字段降级为 `available: false`，显存部分照常工作。
 
 ## 边界（先说清楚，免得误会）
 
