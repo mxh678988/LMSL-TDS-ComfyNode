@@ -133,3 +133,5 @@ pip install --upgrade "tds-core>=0.4.1"
 
 - 调度内核：[LMSL-TDS](https://github.com/mxh678988/LMSL-TDS)（`pip install tds-core`）
 - 官网 / 文档：<https://mxh678988.github.io/LMSL-TDS/>
+- 桌面形态「太易·紫梅桌面」：正在 Microsoft Store 认证流程中，暂无商店链接；认证通过前可通过官网
+  [内测申请](https://mxh678988.github.io/LMSL-TDS/#beta)取便携版内测包
