@@ -22,7 +22,7 @@ Homepage = "https://mxh678988.github.io/LMSL-TDS/"
 [tool.comfy]
 PublisherId = "mxh678988"
 DisplayName = "TDS 太极调度层节点"
-Icon = ""
+Icon = "https://raw.githubusercontent.com/mxh678988/LMSL-TDS-ComfyNode/main/assets/icon.png"
 requires-comfyui = ">=0.3.0"
 
 [tool.setuptools]
